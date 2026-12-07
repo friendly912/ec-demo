@@ -72,6 +72,22 @@ return [
 
 - 管理画面（`public/index.php` / `api.php`）は、Basic 認証または既存のログイン機能の配下に置いてください（本デモにはログイン機能は含めていません）。
 
+## Netlify で公開する（デモ版）
+
+Netlify は PHP を実行できないため、ブラウザだけで動くデモ版を公開します。
+
+- 画面（`public/assets/app.js` / `app.css`）は PHP 版と共通です。
+- `api.php` への通信は `netlify-demo/mock-api.js` がブラウザ内で処理します。在庫ロジックは PHP 版と同じ規則です。
+- データはブラウザの localStorage に保存され、サイドメニューの「デモデータをリセット」で初期状態に戻せます。
+- Webhook の受信と cron による自動同期は PHP 版でのみ動作します。デモでは「今すぐ同期」で送信を模擬します。
+
+| デプロイ方法 | 手順 |
+|---|---|
+| Git 連携 | リポジトリを接続するだけ。`netlify.toml` の設定で `node netlify-demo/build.mjs` が実行され、`dist/` が公開される |
+| ドラッグ＆ドロップ | ローカルで `node netlify-demo/build.mjs` を実行し、生成された `dist` フォルダをアップロードする |
+
+公開されるのは `dist/` の静的ファイルだけで、PHP のソースや設定ファイルは含まれません。
+
 ## Webhook の動作確認
 
 ```bash
@@ -101,4 +117,6 @@ bin/
   sync_worker.php      在庫同期（cron）＋整合性チェック
 database/            スキーマ（SQLite / MySQL）、サンプルCSV
 tests/run.php        業務ルールのテスト
+netlify-demo/        Netlify 用デモ版（ブラウザ内 API・ビルドスクリプト）
+netlify.toml         Netlify のビルド設定
 ```

@@ -1,0 +1,15 @@
+# Netlify 設定：ブラウザだけで動くデモ版を公開する
+# （Netlify は PHP を実行できないため、PHP 版は PHP 対応サーバーに設置してください）
+[build]
+  command = "node netlify-demo/build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

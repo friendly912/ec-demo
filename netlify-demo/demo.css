@@ -1,0 +1,22 @@
+/* Netlify デモ版のみで使うスタイル */
+.sidebar { display: flex; flex-direction: column; }
+.demo-notice {
+  margin: auto 4px 0; padding: 12px; border-radius: 8px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+  color: #b8c3d0; font-size: 11.5px; line-height: 1.6;
+}
+.demo-notice strong {
+  display: inline-block; font-size: 11px; color: #fff; background: var(--primary);
+  padding: 1px 8px; border-radius: 999px; margin-bottom: 6px;
+}
+.demo-notice p { margin: 0 0 10px; }
+.demo-reset {
+  width: 100%; background: transparent; color: #dfe7ef; border: 1px solid rgba(255, 255, 255, .25);
+  padding: 6px 10px; font-size: 12px;
+}
+.demo-reset:hover { background: rgba(255, 255, 255, .08); }
+
+@media (max-width: 760px) {
+  .sidebar { display: block; }
+  .demo-notice { display: none; }
+}
