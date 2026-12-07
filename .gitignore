@@ -1,0 +1,4 @@
+storage/*.sqlite*
+storage/*.log
+storage/*.lock
+config/config.local.php
